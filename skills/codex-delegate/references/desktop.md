@@ -1,0 +1,20 @@
+# Codex Desktop
+
+Use the host's exposed Codex app tools. Check their current argument schemas. If the user specifically requires a visible desktop thread, report an unavailable desktop instead of silently switching to CLI.
+
+1. Resolve the local project via `list_projects`. Match the canonical repository root against `path` or `rootPaths`. Never guess by display name. Confirm that the local checkout is the intended workspace.
+2. Call `create_thread` once. Set `target` to `{"type":"project","projectId":"<resolved ID>","environment":{"type":"local"}}`. Pass the selected `model`, `thinking`, a short `title` with its actual model prefix, and the scoped `prompt`. Do not change sidebar preferences or rename unrelated chats.
+3. Capture `hostId` and `threadId`. Follow the tool's instructions for presenting the thread. Use the language of the current task. Example handoffs for the same read-only check:
+
+   **【委派·Luna】核对测试入口**
+
+   > [CODEX-DELEGATE:WORKER] 仅在当前项目根目录只读检查 package.json 和 README.md。只允许用 cat 和 rg 读取这两个文件。禁止写入、联网、运行测试或再次委派。返回测试命令、来源行号和未确认的前提。文件缺失或结论冲突时说明原因并停止。
+
+   **[Delegate·Luna] Check test commands**
+
+   > [CODEX-DELEGATE:WORKER] In the project root, use only cat and rg to read package.json and README.md. No edits, network, test runs or further delegation. Report the test commands with file and line references. Stop and report missing files or conflicting instructions.
+
+4. Use `wait_threads` with the original IDs and the returned cursor when available. Read the relevant turn via `read_thread`. A timeout or idle thread alone does not prove success. Check the turn status, user interventions and final answer. Request only the outputs needed for verification.
+5. For a follow-up use `send_message_to_thread` with the same IDs, model and thinking level. Confirm the previous turn ended. Do not send messages into user-created chats or archive the worker automatically.
+
+If creation returned no ID, check recent threads for the matching project, title, time and prompt. Never resume by title alone. A missing sidebar entry does not prove creation failed.
