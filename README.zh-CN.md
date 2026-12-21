@@ -20,14 +20,38 @@
 
 ## 安装
 
-把这句话发给 Codex 即可。
+直接告诉 Codex：
 
 ```text
-帮我安装这个项目里的 Skill https://github.com/mr-hanlu/codex-delegate
+帮我按 README 的一键安装方式安装 https://github.com/mr-hanlu/codex-delegate，包含 AGENTS.md 引导。
 ```
 
+或在 macOS / Linux 终端执行（需要 Bash、curl 和 Python 3.8+）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash
+```
+
+脚本下载 GitHub `main` 分支的压缩包，将独立副本安装到 `~/.agents/skills/codex-delegate/`，完成后清理临时文件。命令会执行远程代码，可先[查看脚本](install.sh)和[安装逻辑](scripts/distribution.py)。
+
+默认在 `~/.codex/AGENTS.md`（或 `$CODEX_HOME/AGENTS.md`）添加一段引导，让 Codex 在复杂任务和从讨论转入执行时评估委派。是否开会话仍由任务和模式决定。不会修改 `config.toml`。
+
+```bash
+# 仅当前项目，Skill 和引导都写入项目范围
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash -s -- install --project "$PWD"
+
+# 纯 Skill 安装，不改已有引导，也可搭配 --project
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash -s -- install --skill-only
+```
+
+新开对话验证效果。同目录的 [AGENTS.override.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) 可能覆盖引导。
+
 <details>
-<summary>用 npx、ZIP 或本地源码安装</summary>
+<summary>仅安装 Skill 的其他方式与发现机制</summary>
+
+从 0.176.0 起，Codex CLI 默认在初始列表中省略技能描述。纯 Skill 安装仍可显式调用 `$codex-delegate`。如希望恢复所有技能的描述，可在 `~/.codex/config.toml` 的 `[features]` 下设置 `omit_skill_descriptions = false` 后重启，详见[官方说明](https://learn.chatgpt.com/docs/build-skills)。
+
+以下方式不会执行本项目的引导脚本。
 
 **npx** · 已安装 Node.js 时，可以运行 [Skills CLI](https://github.com/vercel-labs/skills)。
 
@@ -36,18 +60,6 @@ npx skills add mr-hanlu/codex-delegate --skill codex-delegate -a codex -g
 ```
 
 **ZIP** · [下载源码](https://github.com/mr-hanlu/codex-delegate/archive/refs/heads/main.zip)，解压后把 `skills/codex-delegate` 文件夹复制到 `~/.agents/skills/`。
-
-**本地源码** · 在 macOS 或 Linux 上，进入仓库根目录，按安装范围选择一条命令。
-
-```bash
-# 当前用户的所有项目
-bash install.sh install
-
-# 或者只为某个已有项目安装
-bash install.sh install --project "/你的项目路径"
-```
-
-[安装脚本](install.sh) 创建指向源码的符号链接。保留仓库目录，更新源码就能同步更新 Skill。
 
 </details>
 
@@ -162,18 +174,24 @@ models:
 
 ## 更新和卸载
 
-可以直接让 Codex 更新或卸载 codex-delegate。如果要替换整个 Skill 目录，先备份 `config.user.yaml`，重装后再放回原处。
-
-用本地脚本安装的，也可以在仓库根目录运行对应的卸载命令。
+重新运行相同的一键安装命令即可更新。更新和卸载都会保留 `config.user.yaml`。若发现其他安装方式留下的目录、符号链接、额外文件或修改过的内置文件，脚本会停止，避免覆盖。请用原安装方式卸载后再切换，并先备份个人设置。
 
 ```bash
-bash install.sh uninstall
-# 如果是项目级安装，使用以下命令
-bash install.sh uninstall --project "/你的项目路径"
+# 卸载用户级副本。项目级安装请在末尾加 --project "$PWD"
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash -s -- uninstall
 ```
 
-卸载只移除指向当前源码的链接，保留历史对话。
+卸载只清理对应范围内的托管引导，保留区块外的文字和历史对话。请把自定义规则写在标记外。区块被改动、标记异常或引导文件是符号链接时会停止清理。要关闭引导，先卸载，再加 `--skill-only` 重装。
+
+### 开发者本地链接
+
+在源码根目录运行下列命令，保留源码目录以便链接持续生效。旧版链接可重跑安装补上引导。安装支持 `--skill-only`，安装和卸载都支持 `--project "/项目路径"`。
+
+```bash
+bash install.sh install
+bash install.sh uninstall
+```
 
 ## 验证
 
-运行 `bash tests/check.sh`，可在临时目录验证安装、卸载、同名冲突保护、CLI 示例语法和默认配置文件的安装。检查过程不会调用模型。实际委派行为可按[验收场景](tests/scenarios.md)核对。
+运行 `bash tests/check.sh`，可在临时目录模拟下载、更新和回滚，验证默认和纯 Skill 安装、引导去重、卸载还原、冲突保护、CLI 示例语法和默认配置文件的安装。检查过程不会调用模型。实际委派行为可按[验收场景](tests/scenarios.md)核对。

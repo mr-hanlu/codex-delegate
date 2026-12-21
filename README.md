@@ -18,14 +18,38 @@ This leaves more of **your strongest model’s quota** for key decisions. Detail
 
 ## Install
 
-Send this to Codex.
+Ask Codex directly.
 
 ```text
-Please install the Codex skill from https://github.com/mr-hanlu/codex-delegate
+Install https://github.com/mr-hanlu/codex-delegate using the one-line installer in the README, including AGENTS.md guidance, without cloning the repository.
 ```
 
+Or run this on macOS or Linux with Bash, curl and Python 3.8+.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash
+```
+
+The installer downloads a GitHub archive of `main`, installs a standalone copy in `~/.agents/skills/codex-delegate/` and removes temporary files. This runs remote code. You can review the [script](install.sh) and [installer logic](scripts/distribution.py) first.
+
+By default it adds guidance to `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) to evaluate delegation for substantial tasks, including follow-ups that turn a plan into action. The task and mode determine whether to start a worker. The installer leaves `config.toml` alone.
+
+```bash
+# Current project only, including guidance in its root AGENTS.md
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash -s -- install --project "$PWD"
+
+# Skill only, leaving guidance untouched. Also works with --project.
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash -s -- install --skill-only
+```
+
+Start a fresh chat to test it. An [AGENTS.override.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) in the same directory can supersede guidance.
+
 <details>
-<summary>Install with npx, a ZIP file or a local checkout</summary>
+<summary>Other skill-only installs and skill discovery</summary>
+
+Since 0.176.0, Codex CLI omits skill descriptions from the initial list by default. You can still invoke `$codex-delegate` directly. To restore descriptions for all skills, optionally set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex. See the [official guide](https://learn.chatgpt.com/docs/build-skills).
+
+These methods skip the guidance script.
 
 **npx** · With Node.js installed, run the [Skills CLI](https://github.com/vercel-labs/skills).
 
@@ -34,18 +58,6 @@ npx skills add mr-hanlu/codex-delegate --skill codex-delegate -a codex -g
 ```
 
 **ZIP** · [Download the source](https://github.com/mr-hanlu/codex-delegate/archive/refs/heads/main.zip), unzip it and copy the `skills/codex-delegate` folder into `~/.agents/skills/`.
-
-**Local checkout** · On macOS or Linux, run one of these commands from the repository root.
-
-```bash
-# All projects for the current user
-bash install.sh install
-
-# Alternatively, one existing project
-bash install.sh install --project "/path/to/project"
-```
-
-The [installer](install.sh) links the skill to your checkout. Keep the directory in place. Updating the checkout updates the linked skill.
 
 </details>
 
@@ -160,18 +172,24 @@ Reset the mode or either tier independently. Include both `model` and `effort` f
 
 ## Update or uninstall
 
-Ask Codex to update or uninstall codex-delegate. Before replacing the entire skill directory, back up `config.user.yaml` and restore it after reinstalling.
-
-For a local link, you can also run the matching uninstall command from the repository root.
+Repeat the same one-line installation command to update. Both updates and removal preserve `config.user.yaml`. The installer refuses to overwrite unrelated installs, symlinks, extra files or modified bundled files. Before switching installation methods, back up your settings and uninstall using the original method.
 
 ```bash
-bash install.sh uninstall
-# For a project installation instead
-bash install.sh uninstall --project "/path/to/project"
+# Remove the user copy. For a project install append --project "$PWD"
+curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/install.sh | bash -s -- uninstall
 ```
 
-Only a link pointing to this checkout is removed. Existing conversations remain available.
+Uninstall removes managed guidance in the selected scope and preserves surrounding text and conversations. Keep custom rules outside the markers. Edited blocks, damaged markers and symlinked instruction files stop cleanup. To disable guidance, uninstall and reinstall with `--skill-only`.
+
+### Local links for developers
+
+Run these commands from the checkout root. Keep the checkout in place. Rerun installation to add guidance to an older link. Install accepts `--skill-only`. Both commands support `--project "/path/to/project"`.
+
+```bash
+bash install.sh install
+bash install.sh uninstall
+```
 
 ## Verify
 
-Run `bash tests/check.sh` to test installation, removal, conflict handling, CLI example syntax and installation of the default settings file in temporary directories. No model calls are made. See the [behavior checks](tests/scenarios.md) for hands-on testing.
+Run `bash tests/check.sh` to simulate downloads, updates and rollback and test default and skill-only installs, deduplication, restoration, conflict handling, CLI example syntax and installation of the default settings file in temporary directories. No model calls are made. See the [behavior checks](tests/scenarios.md) for hands-on testing.

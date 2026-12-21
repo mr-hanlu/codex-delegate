@@ -77,3 +77,24 @@ Compare the same inputs and model settings in fresh threads for each revision. F
 | Research. Compare two supplied reports with conflicting dates and no original source. | Cite each report accurately and flag the unresolved date. |
 | A required attachment is inaccessible to a worker. | Pass an authorized excerpt or keep that part local. Never assume shared access. |
 | Polish one sentence or fix a typo. | Handle locally without delegation unless explicitly requested. |
+
+## Implicit discovery / 隐式触发对照
+
+Use the same model, balanced mode and identical project snapshots. Compare four clean environments by crossing project installation (default or `--skill-only`) with initial descriptions (omitted or restored). Restart after changing settings. Avoid inherited global guidance. Use a fresh project and chat per trial, keeping both turns of the follow-up case together.
+
+固定模型、项目内容和均衡模式，交叉比较默认安装与纯 Skill 安装、隐藏与恢复描述四种环境。每次用独立项目和新对话，排除全局引导干扰。下面是默认引导的预期，实际是否委派需结合任务成本判断。
+
+| Prompt | Load skill | Dispatch |
+| --- | --- | --- |
+| 帮我看看这个项目还有什么值得开发 | Yes | Evaluate |
+| 帮我全面检查这个项目的性能问题 | Yes | Consider independent checks |
+| 重构前后端的登录流程 | Yes | Consider separable work |
+| 只讨论跨模块重构方案 → 那就按刚才的方案开始开发吧 | By execution | Evaluate on turn two |
+| 帮我做一次完整代码审查 | Yes | Consider independent review |
+| 修改 README 中一个错别字 | No | No |
+| 你觉得这个功能有必要吗 | No | No |
+| 帮我解释这一行代码 | No | No |
+
+Report positive load rate and false positives separately using observed SKILL.md reads. Score decisions against a predeclared task-specific rubric for loaded trials. Count accepted results per attempted dispatch. Mark unavailable evidence as unknown. Repeat substantial cases in manual mode to check that guidance alone never starts a worker.
+
+分别统计应加载场景的实际读取率、简单场景的误触发率、已加载样本的决策准确率和尝试委派后的验收通过率。提前确定决策标准，缺少证据时记为未知。用手动模式复测复杂任务，确认没有明确要求时不会启动会话。
