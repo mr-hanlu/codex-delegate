@@ -1,4 +1,4 @@
 interface:
   display_name: "Codex Delegate"
-  short_description: "Delegate scoped work to independent Codex sessions"
-  default_prompt: "Use $codex-delegate to identify independent parts of this task, delegate suitable work, and verify the result."
+  short_description: "Delegate, follow up and verify work across Codex sessions"
+  default_prompt: "Use $codex-delegate to identify independent parts of this task, delegate suitable work, follow up on gaps in eligible sessions, and verify the result."

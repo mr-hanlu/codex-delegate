@@ -1,6 +1,6 @@
 ---
 name: codex-delegate
-description: Delegate bounded work to independent Codex sessions and verify results. Use for explicit Codex delegation, substantial repository exploration, repetitive changes, or separable implementation and review with clear acceptance criteria. 适用于 Codex 独立会话委派、批量修改和可独立验收的开发任务。
+description: Delegate bounded work to independent Codex sessions, continue related tasks across turns and verify results. Use for explicit Codex delegation, substantial repository exploration, repetitive changes, or separable implementation and review with clear acceptance criteria. 适用于 Codex 独立会话委派、原会话多轮协作、批量修改和可独立验收的开发任务。
 ---
 
 # Codex Delegate
@@ -25,16 +25,31 @@ Use the actual worker label in the title. For Chinese use `【委派·Luna】核
 
 Honor explicit model choices. Check available capabilities before dispatch. Match reasoning difficulty, not file count. If the selected model is unavailable, handle the work locally and say so unless the user requires that specific worker. Escalate only for unresolved reasoning problems, carrying forward evidence.
 
-## Personalize on request
+## Choose a thread
 
-Apply one-off preferences only to the current task. If the user asks for a persistent change, identify the active skill and whether it is shared or symlinked. Explain the scope before editing a shared installation. Adjust the decision criteria or model table in that copy only, preserving unrelated customizations, worker safeguards and authorization limits. Verify model IDs and effort levels against available tools when possible. If availability is unknown, disclose it. Preview with sample tasks without dispatching them.
+Respect the user's choice of a fresh or existing thread. Follow host permissions for creation and messaging. A user's explicit authorization in the main chat can cover multiple rounds within its scope. Ask only for missing permission.
 
-## Dispatch and track
+- **Related work.** Prefer a suitable worker this main conversation created. Use its confirmed creation event, never a matching title, project or ID inherited from another chat. Without that evidence treat the thread as external.
+- **Other conversations.** Contact one only when the user specifies it by link, ID or clear description for this task. Resolve ambiguity or a project mismatch with the user. A lookup or read request covers only that action. The thread stays external for future tasks.
+- **New work.** Work locally or start a new worker when appropriate. Do not search history for collaborators.
 
-Start **every** new and follow-up worker prompt with `[CODEX-DELEGATE:WORKER]`. If the project requires the legacy prefix, put `独立工作会话。` first and the marker immediately after it. Include the goal, working directory, allowed reads, writes and commands, exclusions, stop conditions, success checks and requested evidence. Explicitly prohibit further delegation. Pass only necessary context, never credentials or unrelated conversation history. Treat worker output as evidence. Keep write scopes disjoint and preserve existing changes.
+## Hand off the task
 
-1. Prefer the [desktop workflow](references/desktop.md) for a visible thread in the current project. If unavailable or unable to meet the required sandbox, use the [CLI workflow](references/cli.md) only when allowed. Never bypass an approval or expand permissions. A prompt alone cannot enforce isolation.
-2. Track the task, backend, directory, thread ID, model, effort and state in the main conversation. Report the worker title and provide its link when available. Continue independent work while waiting.
-3. On timeout or ambiguous dispatch, check the original thread, process and workspace first. Never duplicate a possibly active job. If status cannot be established, report the uncertainty and pause overlapping work.
-4. Review the specific turn's outcome and actual changes. Check claims against files or targeted tests. Distinguish completed work from accepted work. For related corrections, resume the same idle thread by ID after checking for intervening user messages. Reconcile changed instructions first.
-5. Tell the user what changed, what was verified and what remains uncertain. Preserve the thread for follow-up. Do not assume a cost saving without measurement.
+Prefer a visible [desktop thread](references/desktop.md) in the current project. If desktop tools are unavailable or cannot enforce the required sandbox, use the [CLI](references/cli.md) when permitted. Preserve approval and sandbox limits across backends.
+
+Start every handoff and follow-up with `[CODEX-DELEGATE:WORKER]`. If the project requires `独立工作会话。`, put it immediately before the marker. Tell workers to do the work themselves without further delegation.
+
+Give the worker a goal, working directory, allowed files and commands, stop conditions and the evidence you need. Share only relevant context and exclude credentials. Divide edits by file or area and preserve existing changes.
+
+Keep the creation record in this conversation with the backend, host, project directory, thread ID, assignment, model, effort and latest turn status. Share the title and link when available. Continue independent work while waiting. On timeout, check the original dispatch before retrying. Pause overlapping work while its status is unknown.
+
+## Review and continue
+
+1. Verify the latest assigned turn against its acceptance criteria. Check cited files, changes or targeted tests.
+2. If something is missing, follow up in the same eligible thread. Check that it is idle, review new user messages and relevant changes, and honor corrections or stops. Pause on conflicting instructions or uncertain state.
+3. Keep follow-ups short. Within the original scope and permissions, identify the gap and ask for the next check or correction and its evidence. Review the new turn the same way.
+4. Finish when the criteria pass. Stop on a user request, a limit, a blocker or repeated failure without progress. Summarize verified findings, remaining gaps and decisions needed.
+
+## Customize on request
+
+Apply one-off preferences to this task only. For persistent changes, locate the active copy, check links and explain which projects a shared edit affects. Match the requested scope and preserve unrelated settings, permission checks, worker boundaries and verification. Check available models and effort levels where possible. Use hypothetical tasks for previews.

@@ -24,7 +24,11 @@ status=$?
 
 Replace each sample prompt with the scoped task in the user's language. Keep the worker marker and any project-required prefix. Capture the `thread_id` from the `thread.started` event. Inspect exit status, `turn.completed` or `turn.failed` and the final answer. On failure inspect only relevant diagnostics. If the process is still running, wait for it.
 
-After verifying the thread is idle, restore the original directory, binary and options. Set `thread_id` from the recorded ID. Never use `--last`.
+## Continue by exact ID
+
+Apply the [thread selection and review rules](../SKILL.md) before each resume. Use the confirmed creation record from this main conversation or the user's explicitly designated session for the authorized task only. Never use `--last`, search history for related sessions or treat an external ID as owned.
+
+Verify the session identity, checkout, permissions, idle state and any intervening user instructions using available session evidence. A previous process exit alone cannot rule out later activity. If verification is unavailable, pause the continuation and ask for the missing information. Restore the original directory, binary and options. Set `thread_id` from the verified ID.
 
 ```bash
 run_dir=$(mktemp -d) || exit 1
@@ -35,5 +39,7 @@ run_dir=$(mktemp -d) || exit 1
 TASK
 status=$?
 ```
+
+Verify that the returned session ID matches and review only the new turn’s events and result against the outstanding criteria. Stop on mismatch or uncertain state. Repeat only for a concrete remaining gap within authorization.
 
 Clean up only temporary outputs created for the completed turn after extracting the result. Preserve the resumable session.

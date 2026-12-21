@@ -45,7 +45,7 @@
     <text x="62" y="194" fill="#f6f9fc">Let Codex</text>
     <text x="62" y="275" fill="url(#mint)">manage Codex.</text>
   </g>
-  <text x="66" y="351" fill="#acbccd" font-size="22" letter-spacing="-.35">Delegate smarter. Spend less. Stay in control.</text>
+  <text x="66" y="351" fill="#acbccd" font-size="22" letter-spacing="-.35">Delegate smarter. Work in parallel. Stay in control.</text>
   <g fill="none" stroke-width="2">
     <use href="#route1" stroke="url(#top)" opacity=".64"/>
     <use href="#route2" stroke="url(#bottom)" opacity=".64"/>

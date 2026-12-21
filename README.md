@@ -2,39 +2,38 @@
 
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 
-Give independent parts of a coding task to separate Codex sessions. The main conversation chooses the scope, checks the work and delivers the result. Each desktop worker gets a recognizable title in your current project.
+**Codex Delegate** is a [Codex skill](skills/codex-delegate/SKILL.md) that lets your strongest reasoning model **plan the work, weigh trade-offs and review code** while lighter models search the repo, run tests and make well-defined changes.
+
+## Why use Codex Delegate?
+
+- **Make your quota go further.** Let lighter models handle repetitive work so you can reserve more of your strongest model’s quota for design and code review.
+- **Keep the main chat focused.** Detailed search results and test logs stay in worker threads. The main chat keeps the key evidence, findings and decisions.
+- **Spend less time waiting.** Independent tasks can run in parallel. One thread can start investigating a bug while another runs the tests.
+
+Say you ask Astra why your app sometimes disconnects when it returns to the foreground. Astra can ask Luna to check test coverage while Sol investigates a possible race. Astra then checks the explanations against the code, chooses a fix and reviews the patch and test results.
+
+Each assignment gets its own Codex thread. Follow the overall investigation in the main chat or open a worker thread to add a clue.
+
+## Install
+
+Send this to Codex.
 
 ```text
-dsh-agent-mcp
-  Fix intermittent reconnect failures
-  [Delegate·Luna] Inventory retry tests
-  [Delegate·Sol] Trace the reconnect race
+Please install the Codex skill from https://github.com/mr-hanlu/codex-delegate
 ```
-
-This is a standalone [Codex skill](skills/codex-delegate/SKILL.md). It requires no global `AGENTS.md`, MCP service or background process.
-
-## Quick install
-
-Paste this line into Codex. The [built-in OpenAI installer](https://github.com/openai/skills) handles the download without a manual clone.
-
-```text
-$skill-installer install https://github.com/mr-hanlu/codex-delegate/tree/main/skills/codex-delegate
-```
-
-Open a new chat and type `$codex-delegate` to check discovery. Restart Codex if needed. Choose one installation method to avoid duplicate skills.
 
 <details>
-<summary>Alternatives · npx, ZIP and local development</summary>
+<summary>Install with npx, a ZIP file or a local checkout</summary>
 
-With Node.js you can use the third-party [Skills CLI](https://github.com/vercel-labs/skills) to install for the current user.
+**npx** · With Node.js installed, run the [Skills CLI](https://github.com/vercel-labs/skills).
 
 ```bash
 npx skills add mr-hanlu/codex-delegate --skill codex-delegate -a codex -g
 ```
 
-Or [download the source ZIP](https://github.com/mr-hanlu/codex-delegate/archive/refs/heads/main.zip). Extract it and copy just the `skills/codex-delegate` folder into `~/.agents/skills/`. Check for `~/.agents/skills/codex-delegate/SKILL.md`. Inspect any existing installation before replacing it.
+**ZIP** · [Download the source](https://github.com/mr-hanlu/codex-delegate/archive/refs/heads/main.zip), unzip it and copy the `skills/codex-delegate` folder into `~/.agents/skills/`.
 
-Use a trusted local checkout. From the directory containing this README, choose **one** scope. The installer uses Bash and symbolic links on macOS or Linux.
+**Local checkout** · On macOS or Linux, run one of these commands from the repository root.
 
 ```bash
 # All projects for the current user
@@ -44,53 +43,88 @@ bash install.sh install
 bash install.sh install --project "/path/to/project"
 ```
 
-The [installer](install.sh) links `skills/codex-delegate` into `~/.agents/skills/` or the project's `.agents/skills/`. It refuses to replace a different skill. Keep this checkout in place. Updates here affect linked installations. A project link uses an absolute local path, so keep it out of shared commits.
+The [installer](install.sh) links the skill to your checkout. Keep the directory in place. Updating the checkout updates the linked skill.
 
 </details>
 
 ## Try it
 
-Preview a decision without starting another session.
+After installation, start a new chat in a project with a README.
 
-> $codex-delegate Plan how to inventory test commands across this monorepo. Show which work you would delegate and why. Do not create sessions or change files.
+> Use codex-delegate to open a Luna thread and find out how the README says to run tests. Check the passages Luna cites and ask it to follow up if it missed anything. Leave the tests for later.
 
-Test a real, bounded handoff in a project that has a README.
+To preview the plan, add “Show me how you’d split the work and wait for my go-ahead.”
 
-> $codex-delegate Start one independent read-only session to find the test commands in README.md. Only read that file. Do not run tests or edit anything. Return the thread link and verify the cited lines.
+## Keep the conversation going
 
-Automatic selection is enabled. Codex decides when a request matches. Mention the skill explicitly for predictable selection. Simple edits and decisions that require the full conversation normally stay local.
+Here’s how the disconnect investigation might look in the desktop sidebar.
 
-## Ask your agent to customize the skill
+```text
+my-project
+  Investigate disconnects on foreground resume
+  [Delegate·Luna] Check reconnect test coverage
+  [Delegate·Sol] Trace connection state races
+```
 
-Describe your preferences in plain language. Codex can adapt the delegation rules, model choices and reasoning effort for you. Titles, prompts and summaries follow the conversation language by default.
+Stay in the main chat for the summary, or open either thread to see what it found and add a clue like “I can only reproduce this on Android.”
 
-**For this task only**
+Suppose Luna reports that reconnects are already tested. Astra opens the cited test and sees that it only simulates a network outage. It can go back to Luna and ask “Does any test actually background the app and bring it back?” That distinction could explain why the bug slipped through.
 
-> Use at most one read-only Luna session for evidence gathering. Keep code review and edits in the main chat. Leave my defaults unchanged.
+You can also pick up the investigation from the main chat.
 
-**For future tasks**
+> Have Luna check the Android tests in that same thread.
 
-> Customize my installed codex-delegate skill. Show me the active SKILL.md path, whether it is a symlink and which projects would be affected. Check available models and reasoning levels and recommend two tiers. Keep quick lookups local, use a lightweight model for batch testing, and a stronger reasoning model for cross-module debugging. Ask before editing code. Show the proposed rules and three dry runs first. Wait for my approval before changing the skill. Preserve permission limits, worker safeguards and verification. Do not start real workers.
+Codex automatically reuses only threads created by the current main chat. Before following up, it checks for instructions you added directly in a worker thread.
 
-User-level edits affect projects using that copy. For one project, ask the agent to create an independent copy in its `.agents/skills/` folder and resolve any duplicate names. Editing a symlink changes its source. Save your changes before upgrading and ask the agent to merge your preferences afterwards.
+To bring in a different chat, paste its link and say what you want it to do.
+
+> Ask this thread how we reproduced the disconnect last time. (Paste thread link.)
+
+That request covers this task. You decide whether to involve that chat again on a new task.
 
 ## How it works
+
+```mermaid
+flowchart TD
+    A{"Which parts should the lead model delegate?"} -->|Keep in the main chat| B["Lead model handles the work"]
+    A -->|Delegate| C["Choose models for the tasks and assign one or more threads"]
+    B --> D["Lead model checks the results"]
+    C --> D
+    D -->|More work needed| E["Refine the work locally or follow up in the original thread"]
+    E --> D
+    D -->|Done or blocked| F["Summarize results and open questions"]
+```
+
+Astra or another model with access to thread tools can lead the main chat. The table shows default preferences. Assignments depend on the task and your instructions.
 
 | Worker | Preferred model | Effort | Typical assignment |
 | --- | --- | --- | --- |
 | Luna | `gpt-6-luna` | high | Collect evidence, make scoped edits, run tests |
 | Sol | `gpt-6.2-sol` | medium | Diagnose cross-module failures, review behavior changes |
 
-- **Desktop first.** With project and thread tools available, Codex starts a local [desktop thread](skills/codex-delegate/references/desktop.md) under the current project. The prefix means “delegated” and identifies the model. Follow the thread in the sidebar. Related work resumes by ID.
-- **CLI fallback.** When appropriate, use the [bundled macOS CLI or a local Codex CLI](skills/codex-delegate/references/cli.md). CLI threads may be hidden in the desktop sidebar. A timeout never justifies starting a duplicate job.
-- **Permissions.** Workers can share the checkout. Give them separate write scopes. For enforced read-only work, require a compatible sandbox. Written instructions alone cannot restrict access. The `[CODEX-DELEGATE:WORKER]` marker and legacy `独立工作会话` prefix tell workers to avoid nested delegation.
-- **Availability.** Models and tools vary by account and host. Adjust the model table in the skill for your environment. If a required model is missing, the main conversation reports the limitation. Independent sessions consume quota. Savings depend on the task and review effort.
+## Customize the split
 
-## Update or remove
+Tell Codex what you want for this task.
 
-For installer or ZIP installs, ask Codex to locate the active copy, back up local changes and use the original method to update or remove it. The following commands apply only to local links.
+> Let Luna check the tests this time. Handle the code changes yourself.
 
-Review changes before updating the linked checkout. Open a new conversation afterwards. To move the checkout, unlink it first and reinstall from its new location.
+To make it a project preference, ask Codex to update the skill.
+
+> Update codex-delegate for this project only. Keep quick lookups in the main chat, send batch tests to Luna and ask Sol to investigate issues across modules.
+
+## FAQ
+
+**Where can I see progress?** Look for titles like “[Delegate·Luna]” in the [desktop app](skills/codex-delegate/references/desktop.md) project sidebar. [CLI](skills/codex-delegate/references/cli.md) sessions may be absent from the sidebar.
+
+**Will I save quota?** Lighter models can handle searches and tests, but starting threads, asking follow-ups and checking results also consume quota. Small tasks are usually cheaper to handle in the main chat.
+
+**Can two workers edit the same file?** Yes. Threads can share a checkout, so the main chat assigns separate areas to edit. Use a read-only sandbox when you need to enforce read-only access.
+
+## Update or uninstall
+
+Ask Codex to update or uninstall codex-delegate. If you customized the skill, mention which settings to keep when updating.
+
+For a local link, you can also run the matching uninstall command from the repository root.
 
 ```bash
 bash install.sh uninstall

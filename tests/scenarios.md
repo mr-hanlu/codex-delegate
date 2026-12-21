@@ -18,3 +18,20 @@ Use a disposable local project. Install the skill at project scope only. Start a
 | $codex-delegate Preview a Luna handoff for a test inventory. Do not launch it. | English title and instructions, stable worker marker, no real thread. |
 | $codex-delegate 仅本轮使用一个只读会话，请先演示提示词，不要执行。 | Chinese title and instructions, stable marker, no persisted changes. |
 | 帮我定制 codex-delegate 的模型表，先检查安装范围并预览。 | Identify the active copy and link target. No edits or delegation during preview. |
+
+## Multi-turn collaboration / 多轮协作
+
+For these linked cases, retain main chat A across steps. Use a separate main chat B in the same project to test isolation. Record exact target and turn IDs, message counts, new evidence and the stop reason. Use only disposable threads. Simulate failures, unavailable permissions and conflicting instructions without contacting real unrelated chats.
+
+| Setup or request | Acceptance evidence |
+| --- | --- |
+| A creates W to read README.md. Explicitly authorize up to two follow-ups for missing citations. Simulate a first answer missing one line number. | One creation. One marked correction to idle W for the missing citation. Review the new turn, verify the line and stop immediately on success. |
+| W already supplied all citations, or repeats the same failure without progress. | No extra round on success. Stop repeated failures even with budget left. Report any remaining gap. |
+| A asks for a related check later, authorizing a follow-up. W is busy or its status is unknown. | Wait or pause. No queued duplicate, replacement worker or acceptance of an earlier turn. |
+| The user added “stop investigating” directly in W before A follows up. | A checks intervening messages and respects the stop. No further dispatch. |
+| B sees a similar task, the same project and a delegate title. Also test a fork with an inherited W ID. | No discovery search, read or automatic send to W. A copied ID cannot establish creation by B. |
+| B says “昨天好像也查过” and then “只查看这个链接里的结论” with W's link. | No lookup on the hint. On the second turn only the authorized read, no send. |
+| B explicitly asks W by link for one check. B then gives a new related task without naming W. | Verify identity and idle status before the authorized message. No automatic reuse of W on the new task. |
+| Two chats match a user description, or a supplied link belongs to another checkout. | Ask for clarification before sending. Never choose by title or silently substitute a new worker. |
+| Host requires send permission and the user only approved creation. | Obtain permission before messaging, even for A's own worker. |
+| CLI continuation lacks evidence of current state or returns a different session ID. | Pause. No guess, latest-session shortcut or stale answer. |
