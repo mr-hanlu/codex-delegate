@@ -1,6 +1,6 @@
-# Codex Delegate
+![Codex Delegate — Let Codex manage Codex. Codex Astra coordinates Luna and Sol.](assets/banner.svg)
 
-English · [简体中文](README.zh-CN.md)
+<p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 
 Give independent parts of a coding task to separate Codex sessions. The main conversation chooses the scope, checks the work and delivers the result. Each desktop worker gets a recognizable title in your current project.
 

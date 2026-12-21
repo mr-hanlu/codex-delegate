@@ -1,6 +1,8 @@
-# Codex Delegate
+![Codex Delegate — Let Codex manage Codex. 由 Codex Astra 协调 Luna 和 Sol。](assets/banner.svg)
 
-[English](README.md) · 简体中文
+<p align="center"><strong>让最聪明的模型，做最值得的事。</strong></p>
+
+<p align="center"><a href="README.md">English</a> · 简体中文</p>
 
 把可以独立验收的开发工作交给其他 Codex 会话。主对话负责拆分任务、核对结果和最终交付。桌面端会把委派会话放在当前项目下，标题显示执行模型。
 
