@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
-  <title id="title">Codex Delegate — Let Codex manage Codex.</title>
+  <title id="title">Codex Delegate — Save your smartest model for the hardest decisions.</title>
   <desc id="desc">Codex Astra coordinates two independent Codex sessions, Luna and Sol.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2=".3">
@@ -41,11 +41,11 @@
     </g>
     <text x="50" y="23" fill="#eff7ff" font-size="24" font-weight="600" letter-spacing="-.7">Codex Delegate</text>
   </g>
-  <g font-size="76" font-weight="700" letter-spacing="-3.7">
-    <text x="62" y="194" fill="#f6f9fc">Let Codex</text>
-    <text x="62" y="275" fill="url(#mint)">manage Codex.</text>
+  <g font-size="53" font-weight="700" letter-spacing="-2.2">
+    <text x="62" y="192" fill="#f6f9fc">Save your smartest model</text>
+    <text x="62" y="257" fill="url(#mint)">for the hardest decisions.</text>
   </g>
-  <text x="66" y="351" fill="#acbccd" font-size="22" letter-spacing="-.35">Delegate smarter. Work in parallel. Stay in control.</text>
+  <text x="66" y="335" fill="#acbccd" font-size="22" letter-spacing="-.35">Delegate smarter. Work in parallel. Stay in control.</text>
   <g fill="none" stroke-width="2">
     <use href="#route1" stroke="url(#top)" opacity=".64"/>
     <use href="#route2" stroke="url(#bottom)" opacity=".64"/>

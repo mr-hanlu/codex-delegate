@@ -3,3 +3,4 @@
 *.swp
 
 /skills/codex-delegate/models.user.json
+/skills/codex-delegate/config.user.yaml

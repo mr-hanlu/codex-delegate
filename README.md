@@ -1,18 +1,20 @@
-![Codex Delegate — Let Codex manage Codex. Codex Astra coordinates Luna and Sol.](assets/banner.svg)
+![Codex Delegate — Save your smartest model for the hardest decisions. Codex Astra coordinates Luna and Sol.](assets/banner.svg)
 
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 
-**Codex Delegate** is a [Codex skill](skills/codex-delegate/SKILL.md) that lets your strongest reasoning model **plan the work, weigh trade-offs and review code** while lighter models search the repo, run tests and make well-defined changes.
+**Codex Delegate** helps you reserve your strongest model for decisions that need its reasoning. With this [Codex skill](skills/codex-delegate/SKILL.md), the lead model **plans the work, weighs trade-offs and reviews the result**. Lighter models handle well-defined tasks whose results are easy to check.
 
-## Why use Codex Delegate?
+Suppose your app sometimes disconnects when it returns to the foreground. Astra can ask Luna to find the reconnect tests, then judge whether they reproduce the failure, choose a fix and decide what to verify before shipping.
 
-- **Make your quota go further.** Let lighter models handle repetitive work so you can reserve more of your strongest model’s quota for design and code review.
-- **Keep the main chat focused.** Detailed search results and test logs stay in worker threads. The main chat keeps the key evidence, findings and decisions.
-- **Spend less time waiting.** Independent tasks can run in parallel. One thread can start investigating a bug while another runs the tests.
+## What should you delegate?
 
-Say you ask Astra why your app sometimes disconnects when it returns to the foreground. Astra can ask Luna to check test coverage while Sol investigates a possible race. Astra then checks the explanations against the code, chooses a fix and reviews the patch and test results.
+| Task | What a lighter model can do | What the lead model decides |
+| --- | --- | --- |
+| Software development | Trace calls, add specified tests, run the regression suite | What caused the failure? Which modules could the fix affect? |
+| Writing and research | Collect excerpts, verify quotes, list conflicting accounts | Which claims does the evidence support? How should the piece frame them? |
+| Data analysis | Recompute metrics and flag outliers | Are the measurements comparable? Can the data support a causal claim? |
 
-Each assignment gets its own Codex thread. Follow the overall investigation in the main chat or open a worker thread to add a clue.
+This leaves more of **your strongest model’s quota** for key decisions. Detailed logs and search results stay in worker threads, **keeping the main chat focused**. Independent tasks can also **run in parallel** to reduce waiting.
 
 ## Install
 
@@ -47,17 +49,37 @@ The [installer](install.sh) links the skill to your checkout. Keep the directory
 
 </details>
 
+## When does Codex delegate?
+
+The default is **balanced**. The lead model handles a typo, a quick lookup or a missing line number directly. Reviewing dozens of modules, comparing reports or getting an independent opinion can justify a handoff.
+
+| Mode | How Codex decides |
+| --- | --- |
+| `balanced` | Weigh time, context and lead-model usage saved against coordination, waiting and review costs. |
+| `proactive` | Favor offloading even moderate batches of routine work. Keep trivial tasks local. |
+| `manual` | Delegate only when you explicitly ask. |
+
+For example, the lead model might format a dozen similar records itself in balanced mode and hand them to a lighter model in proactive mode. Every mode groups related tasks and keeps key decisions and final review with the lead model.
+
+Say “Handle this one yourself” for a single task or “Set codex-delegate to manual from now on” to save a preference.
+
 ## Try it
 
-After installation, start a new chat in a project with a README.
+**Development** · Try this in a project with uncommitted changes.
 
-> Use codex-delegate to open an independent thread and find out how the README says to run tests. Check the passages it cites and ask it to follow up if it missed anything. Leave the tests for later.
+> Use codex-delegate to have a lighter model list the test files and cases relevant to this diff. Review the changes yourself and tell me which missing edge case matters most and why. Leave the files untouched.
+
+**Writing and research** · On desktop hosts that support chats outside projects, paste your material directly.
+
+> I’ll paste three event reports. Use codex-delegate to have one independent thread check registrations, attendance rates and definitions against each report and cite the sources. Decide which trends belong in the newsletter and which claims need more evidence.
 
 To preview the plan, add “Show me how you’d split the work and wait for my go-ahead.”
 
-## Keep the conversation going
+## How does the lead model check the work?
 
-Here’s how the disconnect investigation might look in the desktop sidebar.
+Suppose Luna reports that reconnects are already tested. Astra opens the cited test and sees that it only simulates a network outage. It can go back to Luna and ask “Does any test actually background the app and bring it back?” That distinction could explain why the bug slipped through.
+
+If a race condition also seems plausible, Astra can ask Sol to investigate. You can follow both leads in the desktop sidebar.
 
 ```text
 my-project
@@ -67,8 +89,6 @@ my-project
 ```
 
 Stay in the main chat for the summary, or open either thread to see what it found and add a clue like “I can only reproduce this on Android.”
-
-Suppose Luna reports that reconnects are already tested. Astra opens the cited test and sees that it only simulates a network outage. It can go back to Luna and ask “Does any test actually background the app and bring it back?” That distinction could explain why the bug slipped through.
 
 You can also pick up the investigation from the main chat.
 
@@ -86,9 +106,9 @@ That request covers this task. You decide whether to involve that chat again on 
 
 ```mermaid
 flowchart TD
-    A{"Which parts should the lead model delegate?"} -->|Keep in the main chat| B["Lead model handles the work"]
-    A -->|Delegate| C["Choose models for the tasks and assign one or more threads"]
-    B --> D["Lead model checks the results"]
+    A{"Is delegation worthwhile and allowed in this mode?"} -->|Keep in the main chat| B["Lead model handles the work"]
+    A -->|Delegate| C["A model suited to the task carries it out"]
+    B --> D["Lead model checks the evidence and decides what to accept"]
     C --> D
     D -->|More work needed| E["Refine the work locally or follow up in the original thread"]
     E --> D
@@ -97,7 +117,7 @@ flowchart TD
 
 ## Choose worker models
 
-Astra or another model with access to thread tools can lead the main chat. Codex picks a tier by difficulty. A quick code review might use the light tier, while tracing the impact of a change across modules might call for the standard tier.
+Choose a strong reasoning model with access to thread tools, such as Astra, for the main chat. The two tiers below apply only to delegated work. A batch of routine code checks might use the light tier, while tracing the impact of a change across modules might call for the standard tier.
 
 | Tier | Default model | Reasoning effort |
 | --- | --- | --- |
@@ -106,7 +126,7 @@ Astra or another model with access to thread tools can lead the main chat. Codex
 
 Ask Codex directly.
 
-- “Show my codex-delegate models and reasoning effort, with links to the config files.”
+- “Show my codex-delegate mode, models and reasoning effort, with links to the config files.”
 - “Have Sol check the tests this time. Handle the edits yourself.”
 - “Use Sol with medium effort for the light tier from now on.”
 - “Reset the light tier to its defaults.”
@@ -114,26 +134,25 @@ Ask Codex directly.
 New threads use your explicit choice first, then your personal settings, then the bundled defaults. Existing threads keep their model and effort. If a model is unavailable, Codex asks you to choose an alternative.
 
 <details>
-<summary>Edit model settings by hand</summary>
+<summary>Edit YAML settings by hand</summary>
 
-In the installed skill directory, find [models.default.json](skills/codex-delegate/models.default.json) next to `SKILL.md`. Create `models.user.json` alongside it. Include both the model ID and effort for each tier you want to change. This example keeps the standard tier at its defaults.
+Open [config.default.yaml](skills/codex-delegate/config.default.yaml) in the installed skill directory for a bilingual guide. Create `config.user.yaml` alongside it. To change only the mode, write just `mode: manual`. This example also overrides the light tier.
 
-```json
-{
-  "light": {
-    "model": "gpt-6.2-sol",
-    "effort": "medium"
-  }
-}
+```yaml
+mode: manual
+models:
+  light:
+    model: gpt-6.2-sol
+    effort: medium
 ```
 
-Remove a tier to restore its defaults, or use `{}` to reset both. Projects using the same skill directory share these settings, including installations linked to that directory.
+Reset the mode or either tier independently. Include both `model` and `effort` for each custom tier. Projects using the same skill directory share settings. To migrate from `models.user.json`, move the tier entries under YAML’s `models` key or ask Codex to do it for you.
 
 </details>
 
 ## FAQ
 
-**Where can I see progress?** Look for titles like “[Delegate·Luna]” in the [desktop app](skills/codex-delegate/references/desktop.md) project sidebar. [CLI](skills/codex-delegate/references/cli.md) sessions may be absent from the sidebar.
+**Where can I see progress?** Open the thread link in the main chat or look for titles like “[Delegate·Luna]” in the [desktop app](skills/codex-delegate/references/desktop.md) sidebar. [CLI](skills/codex-delegate/references/cli.md) sessions may be absent from the sidebar.
 
 **Will I save quota?** Lighter models can handle searches and tests, but starting threads, asking follow-ups and checking results also consume quota. Small tasks are usually cheaper to handle in the main chat.
 
@@ -141,7 +160,7 @@ Remove a tier to restore its defaults, or use `{}` to reset both. Projects using
 
 ## Update or uninstall
 
-Ask Codex to update or uninstall codex-delegate. Before replacing the entire skill directory, back up `models.user.json` and restore it after reinstalling.
+Ask Codex to update or uninstall codex-delegate. Before replacing the entire skill directory, back up `config.user.yaml` and restore it after reinstalling.
 
 For a local link, you can also run the matching uninstall command from the repository root.
 

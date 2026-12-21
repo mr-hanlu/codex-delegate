@@ -1,0 +1,20 @@
+# Personal overrides go in config.user.yaml beside this file.
+# 在同目录的 config.user.yaml 中只写需要修改的设置。
+
+# proactive — Favor offloading routine work / 积极分担成批工作
+# balanced  — Weigh benefits against overhead / 权衡收益与协调成本
+# manual    — Only on explicit request / 仅在明确要求时委派
+mode: balanced
+
+# Override a tier with both fields / 自定义档位需填写以下两项
+# model: available model ID / 可用模型 ID
+# effort: e.g. low, medium, high, xhigh / 推理强度取决于模型
+models:
+  # Routine, well-defined work / 步骤明确的常规工作
+  light:
+    model: gpt-6-luna
+    effort: high
+  # More demanding reasoning / 需要较多推理的工作
+  standard:
+    model: gpt-6.2-sol
+    effort: medium
