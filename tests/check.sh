@@ -10,6 +10,7 @@ mkdir -p "$project" "$HOME/.codex"
 printf 'keep' >"$HOME/.codex/AGENTS.md"
 skill=.agents/skills/codex-delegate
 bash install.sh install
+cmp "$HOME/$skill/models.default.json" "$root/skills/codex-delegate/models.default.json"
 bash install.sh install
 [[ -L $HOME/$skill && -f $HOME/$skill/agents/openai.yaml ]]
 bash install.sh install --project "$project"

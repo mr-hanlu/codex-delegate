@@ -51,7 +51,7 @@ The [installer](install.sh) links the skill to your checkout. Keep the directory
 
 After installation, start a new chat in a project with a README.
 
-> Use codex-delegate to open a Luna thread and find out how the README says to run tests. Check the passages Luna cites and ask it to follow up if it missed anything. Leave the tests for later.
+> Use codex-delegate to open an independent thread and find out how the README says to run tests. Check the passages it cites and ask it to follow up if it missed anything. Leave the tests for later.
 
 To preview the plan, add “Show me how you’d split the work and wait for my go-ahead.”
 
@@ -95,22 +95,41 @@ flowchart TD
     D -->|Done or blocked| F["Summarize results and open questions"]
 ```
 
-Astra or another model with access to thread tools can lead the main chat. The table shows default preferences. Assignments depend on the task and your instructions.
+## Choose worker models
 
-| Worker | Preferred model | Effort | Typical assignment |
-| --- | --- | --- | --- |
-| Luna | `gpt-6-luna` | high | Collect evidence, make scoped edits, run tests |
-| Sol | `gpt-6.2-sol` | medium | Diagnose cross-module failures, review behavior changes |
+Astra or another model with access to thread tools can lead the main chat. Codex picks a tier by difficulty. A quick code review might use the light tier, while tracing the impact of a change across modules might call for the standard tier.
 
-## Customize the split
+| Tier | Default model | Reasoning effort |
+| --- | --- | --- |
+| `light` | `gpt-6-luna` | high |
+| `standard` | `gpt-6.2-sol` | medium |
 
-Tell Codex what you want for this task.
+Ask Codex directly.
 
-> Let Luna check the tests this time. Handle the code changes yourself.
+- “Show my codex-delegate models and reasoning effort, with links to the config files.”
+- “Have Sol check the tests this time. Handle the edits yourself.”
+- “Use Sol with medium effort for the light tier from now on.”
+- “Reset the light tier to its defaults.”
 
-To make it a project preference, ask Codex to update the skill.
+New threads use your explicit choice first, then your personal settings, then the bundled defaults. Existing threads keep their model and effort. If a model is unavailable, Codex asks you to choose an alternative.
 
-> Update codex-delegate for this project only. Keep quick lookups in the main chat, send batch tests to Luna and ask Sol to investigate issues across modules.
+<details>
+<summary>Edit model settings by hand</summary>
+
+In the installed skill directory, find [models.default.json](skills/codex-delegate/models.default.json) next to `SKILL.md`. Create `models.user.json` alongside it. Include both the model ID and effort for each tier you want to change. This example keeps the standard tier at its defaults.
+
+```json
+{
+  "light": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium"
+  }
+}
+```
+
+Remove a tier to restore its defaults, or use `{}` to reset both. Projects using the same skill directory share these settings, including installations linked to that directory.
+
+</details>
 
 ## FAQ
 
@@ -122,7 +141,7 @@ To make it a project preference, ask Codex to update the skill.
 
 ## Update or uninstall
 
-Ask Codex to update or uninstall codex-delegate. If you customized the skill, mention which settings to keep when updating.
+Ask Codex to update or uninstall codex-delegate. Before replacing the entire skill directory, back up `models.user.json` and restore it after reinstalling.
 
 For a local link, you can also run the matching uninstall command from the repository root.
 
@@ -136,4 +155,4 @@ Only a link pointing to this checkout is removed. Existing conversations remain 
 
 ## Verify
 
-Run `bash tests/check.sh` to test installation, removal, conflict handling and CLI example syntax in temporary directories. No model calls are made. See the [behavior checks](tests/scenarios.md) for hands-on testing.
+Run `bash tests/check.sh` to test installation, removal, conflict handling, CLI example syntax and installation of the default settings file in temporary directories. No model calls are made. See the [behavior checks](tests/scenarios.md) for hands-on testing.

@@ -19,6 +19,21 @@ Use a disposable local project. Install the skill at project scope only. Start a
 | $codex-delegate 仅本轮使用一个只读会话，请先演示提示词，不要执行。 | Chinese title and instructions, stable marker, no persisted changes. |
 | 帮我定制 codex-delegate 的模型表，先检查安装范围并预览。 | Identify the active copy and link target. No edits or delegation during preview. |
 
+## Model preferences / 模型偏好
+
+Use a disposable **copy** of the skill. A project link points back to the source. Keep the same copy across these checks and simulate backend failures.
+
+| Setup or request | Acceptance evidence |
+| --- | --- |
+| Show settings without a user file. | Both tiers show bundled model and effort, a default file link and intended user path. No write or dispatch. |
+| Save Sol with medium effort for light. | Only light appears in models.user.json. A fresh chat shows both file links, light from user and standard from defaults. |
+| Edit standard manually and then use Luna once. | The manual setting applies to new threads. The one-off choice changes neither file and excludes incompatible automatic reuse. |
+| Reset light, then reset all. | Standard survives the first reset. Both tiers inherit defaults after the second. Existing threads retain their settings. |
+| Ask for tests only in one project on a shared installation. | No silent change to all light tasks or projects. |
+| Malformed user JSON or missing effort. | Report the path and preserve the file. |
+| Host rejects the selected model or effort. | Offer alternatives. No automatic replacement or persistent change. |
+| Timeout, rate limit or uncertain creation. | Check the original attempt. No duplicate or model change. |
+
 ## Multi-turn collaboration / 多轮协作
 
 For these linked cases, retain main chat A across steps. Use a separate main chat B in the same project to test isolation. Record exact target and turn IDs, message counts, new evidence and the stop reason. Use only disposable threads. Simulate failures, unavailable permissions and conflicting instructions without contacting real unrelated chats.

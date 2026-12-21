@@ -3,7 +3,7 @@
 Use the host's exposed Codex app tools. Check their current argument schemas. If the user specifically requires a visible desktop thread, report an unavailable desktop instead of silently switching to CLI.
 
 1. Resolve the local project via `list_projects`. Match the canonical repository root against `path` or `rootPaths`. Never guess by display name. Confirm that the local checkout is the intended workspace.
-2. Apply the thread selection and permission rules in [SKILL.md](../SKILL.md). For an existing target skip creation and follow the checks in “Continue an existing thread” below. For a new worker call `create_thread` once. Set `target` to `{"type":"project","projectId":"<resolved ID>","environment":{"type":"local"}}`. Pass the selected `model`, `thinking`, a short `title` with its actual model prefix, and the scoped `prompt`. Do not change sidebar preferences or rename unrelated chats.
+2. Apply the thread selection and permission rules in [SKILL.md](../SKILL.md). For an existing target skip creation and follow the checks in “Continue an existing thread” below. For a new worker call `create_thread` once. Set `target` to `{"type":"project","projectId":"<resolved ID>","environment":{"type":"local"}}`. Pass the [selected model](../SKILL.md#select-a-worker) as `model`, its effort as `thinking` (omit for host default), a short `title` with its actual model prefix, and the scoped `prompt`. Do not change sidebar preferences or rename unrelated chats.
 3. Capture `hostId` and `threadId`. Follow the tool's instructions for presenting the thread. Use the language of the current task. Example handoffs for the same read-only check:
 
    **【委派·Luna】核对测试入口**

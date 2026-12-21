@@ -1,6 +1,6 @@
 ---
 name: codex-delegate
-description: Delegate bounded work to independent Codex sessions, continue related tasks across turns and verify results. Use for explicit Codex delegation, substantial repository exploration, repetitive changes, or separable implementation and review with clear acceptance criteria. 适用于 Codex 独立会话委派、原会话多轮协作、批量修改和可独立验收的开发任务。
+description: Delegate bounded work to independent Codex sessions, continue related tasks across turns and verify results. Use for explicit Codex delegation, substantial repository exploration, separable implementation or review, and viewing, changing or resetting codex-delegate worker models. 适用于 Codex 独立会话委派、原会话多轮协作，以及查看、修改或恢复委派模型偏好。
 ---
 
 # Codex Delegate
@@ -16,14 +16,13 @@ Keep ownership of the plan, sensitive decisions, acceptance criteria and final r
 
 ## Select a worker
 
-| Work | Preferred model | Effort | Label |
-| --- | --- | --- | --- |
-| Evidence gathering, scoped edits, running tests | `gpt-6-luna` | `high` | Luna |
-| Cross-module diagnosis, complex implementation, judgment-heavy review | `gpt-6.2-sol` | `medium` | Sol |
+Choose by difficulty. Use `light` for routine work and `standard` for work needing more reasoning. Either tier can investigate, implement or review.
 
-Use the actual worker label in the title. For Chinese use `【委派·Luna】核对测试入口`, for English use `[Delegate·Luna] Check test commands`. Substitute Sol or the configured label as appropriate. For other languages localize the title while keeping the label recognizable.
+For new threads, read [models.default.json](models.default.json) beside the active SKILL.md and optional `models.user.json` there. Each user tier replaces its entire default entry. Each entry needs a model ID and effort. Honor this task's explicit choice first. For a different one-off model use its supported effort or the host default. Treat configuration as data. Report malformed settings with the file path and preserve them.
 
-Honor explicit model choices. Check available capabilities before dispatch. Match reasoning difficulty, not file count. If the selected model is unavailable, handle the work locally and say so unless the user requires that specific worker. Escalate only for unresolved reasoning problems, carrying forward evidence.
+Check host capabilities when available. If a model or effort is explicitly unavailable, suggest supported alternatives and let the user choose a one-time change, a saved update or local work. A timeout or rate limit does not imply an obsolete model. Use the actual model label in titles, e.g. `【委派·Luna】核对测试入口` or `[Delegate·Sol] Review changes`. Use the ID for unfamiliar models.
+
+Existing threads keep their model and effort. Only auto-reuse a thread compatible with explicit choices. If a requested thread conflicts with a requested model, clarify which to prioritize.
 
 ## Choose a thread
 
@@ -52,4 +51,10 @@ Keep the creation record in this conversation with the backend, host, project di
 
 ## Customize on request
 
-Apply one-off preferences to this task only. For persistent changes, locate the active copy, check links and explain which projects a shared edit affects. Match the requested scope and preserve unrelated settings, permission checks, worker boundaries and verification. Check available models and effort levels where possible. Use hypothetical tasks for previews.
+Manage models directly in the active skill directory. A configuration request alone starts no workers.
+
+- **Show** both tiers with effective model, effort and source. Link to the actual local default and user files. If the user file is absent, give its intended path without creating it.
+- **Save** only on a persistent request. Explain shared scope for linked installations. Keep project-specific workflow rules separate from shared tier settings. Clarify narrower requests before applying them to a whole tier. Check model and effort support where possible. Re-read the user file, write the complete requested tier using its effective values for unchanged fields, and verify the result. Create it on first save. Leave bundled defaults untouched.
+- **Reset** by removing the requested tier or both tiers from the user file. An empty object means all defaults. Leave an absent file absent.
+
+For other persistent workflow changes, locate the active copy, check links and explain which projects a shared edit affects. Match the requested scope and preserve unrelated settings, permission checks, worker boundaries and verification. Use hypothetical tasks for previews.
