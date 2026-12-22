@@ -39,7 +39,12 @@ Respect the user's choice of a fresh or existing thread. Follow host permissions
 
 ## Hand off the task
 
-Prefer a visible [desktop thread](references/desktop.md) in the current project or a projectless thread for self-contained work outside projects. If desktop tools are unavailable or cannot enforce the required sandbox, use the [CLI](references/cli.md) only in an authorized project checkout. Preserve approval and sandbox limits across backends.
+For new workers, honor explicit backend choices and preserve host permissions and sandbox limits. Otherwise check the host tools first.
+
+- **Desktop:** Default to a visible [desktop thread](references/desktop.md). If sidebar creation needs explicit permission, ask for it. If the project cannot be resolved or the required sandbox cannot be enforced, explain why and ask before switching to CLI.
+- **CLI:** Use the [CLI](references/cli.md) only in an authorized checkout, either on explicit CLI approval or in a CLI-only environment. Missing permission or a failed desktop call never qualifies as CLI-only.
+
+If delegation is optional and asking would outweigh the benefit, do the work yourself.
 
 Start every handoff and follow-up with `[CODEX-DELEGATE:WORKER]`. If the project requires `独立工作会话。`, put it immediately before the marker. Tell workers to do the work themselves without further delegation.
 

@@ -17,6 +17,7 @@ bash install.sh install --skill-only
 cmp "$agents" "$tmp/original"
 bash install.sh install
 grep -Fq 'load $codex-delegate' "$agents"
+grep -Fq 'visible Codex Desktop sidebar threads' "$agents"
 cp "$agents" "$tmp/installed"
 cmp "$HOME/$skill/config.default.yaml" "$root/skills/codex-delegate/config.default.yaml"
 bash install.sh install
@@ -55,7 +56,16 @@ bash install.sh uninstall --project "$project"
   grep -Fq 'load $codex-delegate' "$custom"
   printf 'new notes\r\n' >> "$custom"
   printf 'new notes\r\n' >> "$tmp/expected"
+  # Simulate the previous guidance block with user notes on both sides.
+  cp "$custom" "$tmp/upgraded"
+  sed '/^Default to visible /,/^requires explicit user approval/d' "$custom" > "$tmp/legacy"
+  cp "$tmp/legacy" "$custom"
+  bash install.sh install </dev/null
+  cmp "$custom" "$tmp/upgraded"
   bash install.sh uninstall
+  cmp "$custom" "$tmp/expected"
+  cp "$tmp/legacy" "$custom"
+  python3 scripts/guidance.py uninstall "$custom"
   cmp "$custom" "$tmp/expected"
 )
 cmp "$agents" "$tmp/original"

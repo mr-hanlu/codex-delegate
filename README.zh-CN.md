@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/instal
 
 脚本下载 GitHub `main` 分支的压缩包，将独立副本安装到 `~/.agents/skills/codex-delegate/`，完成后清理临时文件。命令会执行远程代码，可先[查看脚本](install.sh)和[安装逻辑](scripts/distribution.py)。
 
-默认在 `~/.codex/AGENTS.md`（或 `$CODEX_HOME/AGENTS.md`）添加一段引导，让 Codex 在复杂任务和从讨论转入执行时评估委派。是否开会话仍由任务和模式决定。不会修改 `config.toml`。
+默认在 `~/.codex/AGENTS.md`（或 `$CODEX_HOME/AGENTS.md`）添加一段引导，让 Codex 在复杂任务和从讨论转入执行时评估委派。委派时默认使用可见的桌面端会话，仍需遵守宿主权限。改用 CLI 前需征得你同意。不会修改 `config.toml`。
 
 ```bash
 # 仅当前项目，Skill 和引导都写入项目范围
@@ -81,7 +81,7 @@ npx skills add mr-hanlu/codex-delegate --skill codex-delegate -a codex -g
 
 **开发** · 在有未提交改动的项目里试试。
 
-> 用 codex-delegate 让轻量模型找出这次改动涉及的测试，列出文件和用例。你对照代码改动，判断哪个边界情况最值得补测，告诉我原因。先别改文件。
+> 用 codex-delegate 在 Codex 桌面端侧栏新建一个轻量模型会话，让它找出这次改动涉及的测试，列出文件和用例。你对照代码改动，判断哪个边界情况最值得补测，告诉我原因。先别改文件。
 
 **写作与调研** · 在支持无项目会话的桌面端，也可以直接提供资料。
 
@@ -93,7 +93,7 @@ npx skills add mr-hanlu/codex-delegate --skill codex-delegate -a codex -g
 
 回到断线问题。假设 Luna 说「重连已有测试」。Astra 查看用例后发现，测试只模拟了网络中断。它可以继续追问「有没有测试会把应用切到后台再恢复？」再根据证据决定是否需要补测。
 
-如果还要排查并发问题，Astra 可以另外请 Sol 分析。你能在桌面端侧栏看到每项工作的进展。
+如果还要排查并发问题，Astra 可以另外请 Sol 分析。如果两个会话都在桌面端创建，你就能在侧栏跟进两项工作。
 
 ```text
 my-project
@@ -165,6 +165,8 @@ models:
 </details>
 
 ## 常见问题
+
+**什么时候会用 CLI？** 纯 CLI 环境可以在已授权的项目目录里直接委派。桌面端缺少创建侧栏会话的授权时，主模型会询问你，也可自行完成无需委派的工作。切换到 CLI 需要你明确同意。
 
 **在哪看进度？** 打开主对话给出的会话链接，或在[桌面端](skills/codex-delegate/references/desktop.md)侧栏找带「委派」的对话。使用 [CLI](skills/codex-delegate/references/cli.md) 时，会话可能不会出现在侧栏。
 

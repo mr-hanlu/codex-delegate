@@ -7,11 +7,15 @@ import tempfile
 
 START = b"<!-- codex-delegate:begin"
 END = b"<!-- codex-delegate:end -->"
-RULE = b"""Before substantial repository exploration, multi-file implementation, refactoring,
+LEGACY_RULE = b"""Before substantial repository exploration, multi-file implementation, refactoring,
 independent review, or complex research, writing or data analysis with separable
 parts, load $codex-delegate to evaluate delegation. Include follow-ups that start
 previously planned work. Skip trivial tasks, ordinary discussion and worker sessions.
 Respect the configured mode. Loading the skill alone never authorizes dispatch."""
+RULE = LEGACY_RULE + b"""
+Default to visible Codex Desktop sidebar threads. Reuse eligible threads for
+related work. Ask only for missing permissions. Switching from Desktop to CLI
+requires explicit user approval."""
 
 
 def update(path, install):
@@ -35,19 +39,20 @@ def update(path, install):
         if header not in (b" existing -->", b" created -->") or not end:
             raise ValueError("invalid guidance markers")
         origin = header.split()[0]
-        if body != RULE.replace(b"\n", newline) + newline:
+        current = RULE.replace(b"\n", newline) + newline
+        if body not in (current, LEGACY_RULE.replace(b"\n", newline) + newline):
             raise ValueError("edited guidance, move custom rules outside the block first")
+        if install and body == current:
+            return
         # The installer always owns one separator after nonempty content.
         if origin == b"existing" and before.endswith(newline):
             before = before[:-len(newline)]
-        if install:
-            return
     elif not install:
         return
 
     if install:
         block = b"\n".join([START + b" " + origin + b" -->", RULE, END, b""])
-        result = before + (newline if before else b"") + block.replace(b"\n", newline)
+        result = before + (newline if before else b"") + block.replace(b"\n", newline) + after
     else:
         if before and after and not before.endswith(b"\n"):
             before += newline

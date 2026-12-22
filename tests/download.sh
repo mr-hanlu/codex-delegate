@@ -48,6 +48,7 @@ cat "$root/install.sh" | bash
 [[ -d $skill && ! -L $skill ]]
 grep -q first "$skill/SKILL.md"
 grep -Fq 'load $codex-delegate' "$agents"
+grep -Fq 'visible Codex Desktop sidebar threads' "$agents"
 echo 'mode: manual' > "$skill/config.user.yaml"
 cp "$agents" "$tmp/original"
 archive second

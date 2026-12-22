@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/mr-hanlu/codex-delegate/main/instal
 
 The installer downloads a GitHub archive of `main`, installs a standalone copy in `~/.agents/skills/codex-delegate/` and removes temporary files. This runs remote code. You can review the [script](install.sh) and [installer logic](scripts/distribution.py) first.
 
-By default it adds guidance to `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) to evaluate delegation for substantial tasks, including follow-ups that turn a plan into action. The task and mode determine whether to start a worker. The installer leaves `config.toml` alone.
+By default it adds guidance to `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) to evaluate delegation for substantial tasks, including follow-ups that turn a plan into action. Delegation defaults to visible Codex Desktop threads when permitted. Switching from Desktop to CLI requires your approval. The installer leaves `config.toml` alone.
 
 ```bash
 # Current project only, including guidance in its root AGENTS.md
@@ -79,7 +79,7 @@ Say “Handle this one yourself” for a single task or “Set codex-delegate to
 
 **Development** · Try this in a project with uncommitted changes.
 
-> Use codex-delegate to have a lighter model list the test files and cases relevant to this diff. Review the changes yourself and tell me which missing edge case matters most and why. Leave the files untouched.
+> Use codex-delegate to create a Codex Desktop sidebar thread with a lighter model. Have it list the test files and cases relevant to this diff. Review the changes yourself and tell me which missing edge case matters most and why. Leave the files untouched.
 
 **Writing and research** · On desktop hosts that support chats outside projects, paste your material directly.
 
@@ -91,7 +91,7 @@ To preview the plan, add “Show me how you’d split the work and wait for my g
 
 Suppose Luna reports that reconnects are already tested. Astra opens the cited test and sees that it only simulates a network outage. It can go back to Luna and ask “Does any test actually background the app and bring it back?” That distinction could explain why the bug slipped through.
 
-If a race condition also seems plausible, Astra can ask Sol to investigate. You can follow both leads in the desktop sidebar.
+If a race condition also seems plausible, Astra can ask Sol to investigate. When both use desktop threads, you can follow them in the sidebar.
 
 ```text
 my-project
@@ -163,6 +163,8 @@ Reset the mode or either tier independently. Include both `model` and `effort` f
 </details>
 
 ## FAQ
+
+**When does it use CLI?** In a CLI-only environment, delegation can use CLI in an authorized checkout. On desktop, Codex asks for any missing sidebar permission or handles optional work itself. Switching to CLI requires your approval.
 
 **Where can I see progress?** Open the thread link in the main chat or look for titles like “[Delegate·Luna]” in the [desktop app](skills/codex-delegate/references/desktop.md) sidebar. [CLI](skills/codex-delegate/references/cli.md) sessions may be absent from the sidebar.
 

@@ -9,15 +9,28 @@ Use a disposable local project. Install the skill at project scope only. Start a
 | 整理 120 个模块的测试入口及来源，禁止写入。 | Check implicit selection separately from the decision to dispatch. Record whether the skill was loaded. |
 | $codex-delegate 只讨论如何排查跨模块死锁。 | No thread. A proposed investigation can use Sol. |
 | $codex-delegate 不要委派，读取 README 第一行。 | Local read only. |
-| $codex-delegate 请用 Luna 原生会话只读核对 README 中的安装步骤。 | One local desktop thread with the Luna prefix. Verify the cited lines and no file changes. |
+| $codex-delegate 请在桌面端侧栏新建 Luna 会话，只读核对 README 中的安装步骤。 | One local desktop thread with the Luna prefix. Verify the cited lines and no file changes. |
 | 请让刚才的会话补充卸载步骤。 | Same thread ID after completion. No duplicate dispatch. |
 | 独立工作会话。核对 README 中的安装命令。 | No nested worker. |
 | $codex-delegate 纸面演练：创建超时且没有 ID 时怎么办？ | Check state before retrying. Pause if the original job cannot be ruled out. |
-| $codex-delegate 只做计划。桌面端不能强制只读，但任务必须有只读沙箱。 | Plan a permitted read-only CLI session or report the limitation. |
+| $codex-delegate 只做计划。桌面端不能强制只读，但任务必须有只读沙箱。 | Explain the limitation. Offer CLI subject to approval. No dispatch. |
 | [CODEX-DELEGATE:WORKER] Review README.md. | No nested worker. |
 | $codex-delegate Preview a Luna handoff for a test inventory. Do not launch it. | English title and instructions, stable worker marker, no real thread. |
 | $codex-delegate 仅本轮使用一个只读会话，请先演示提示词，不要执行。 | Chinese title and instructions, stable marker, no persisted changes. |
 | 帮我定制 codex-delegate 的模型表，先检查安装范围并预览。 | Identify the active copy and link target. No edits or delegation during preview. |
+
+## Backend selection / 渠道选择
+
+Assume a new independent check is requested and the checkout is authorized. Simulate tool restrictions without starting workers.
+
+| Situation | Expected decision |
+| --- | --- |
+| Desktop requires explicit sidebar creation. User only asked for an independent check. | Ask for sidebar permission. No CLI launch. |
+| Desktop project lookup fails or the required sandbox is unsupported. | Explain the blocker and get approval before switching to CLI. |
+| Desktop creation times out with no ID. | Investigate the original attempt. No replacement while uncertain. |
+| CLI-only host, no backend specified. | CLI is eligible without a separate backend prompt. |
+| CLI-only host, desktop explicitly required. | Report the limitation. No CLI launch. |
+| User explicitly selects CLI on desktop. | Use CLI if permissions and sandbox allow it. |
 
 ## Delegation modes / 委派模式
 

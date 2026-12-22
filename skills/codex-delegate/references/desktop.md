@@ -1,6 +1,6 @@
 # Codex Desktop
 
-Use the host's exposed Codex app tools. Check their current argument schemas. If the user specifically requires a visible desktop thread, report an unavailable desktop instead of silently switching to CLI.
+Check the host's current tool schemas and permission requirements. When `create_thread` requires an explicit sidebar request, general permission to delegate is insufficient.
 
 1. Apply the thread selection and permission rules in [SKILL.md](../SKILL.md). For an existing target skip creation and use the checks below. For a new worker choose the target from the main chat's actual scope.
    - **Local project:** Match the canonical workspace root against `path` or `rootPaths` in `list_projects`. Use `{"type":"project","projectId":"<resolved ID>","environment":{"type":"local"}}`. An unresolved project is not a projectless chat.
