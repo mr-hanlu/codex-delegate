@@ -61,6 +61,9 @@ Use a disposable **copy** of the skill. A project link points back to the source
 | Malformed user YAML or missing effort. | Report the path and preserve the file. |
 | Host rejects the selected model or effort. | Offer alternatives. No automatic replacement or persistent change. |
 | Timeout, rate limit or uncertain creation. | Check the original attempt. No duplicate or model change. |
+| A tier uses a custom model injected into the host's model list (provider-prefixed ID). | Dispatch uses that exact ID with one of its own supported efforts. No first-party substitution. |
+| The saved effort is unsupported by that custom model. | Report the mismatch and offer its supported levels. No silent change. |
+| The injection tool or local proxy is off, so the configured model is missing. | Report unavailability and ask. No config.toml edit, backend switch or silent fallback. |
 
 ## Multi-turn collaboration / 多轮协作
 

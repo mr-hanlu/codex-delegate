@@ -1,4 +1,4 @@
-![Codex Delegate — Save your smartest model for the hardest decisions. Codex Astra coordinates Luna and Sol.](assets/banner.svg)
+![Codex Delegate — Save your smartest model for the hardest decisions. Codex Astra coordinates Luna, Sol and your custom models.](assets/banner.svg)
 
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -161,6 +161,27 @@ models:
 Reset the mode or either tier independently. Include both `model` and `effort` for each custom tier. Projects using the same skill directory share settings. To migrate from `models.user.json`, move the tier entries under YAML’s `models` key or ask Codex to do it for you.
 
 </details>
+
+## Custom models
+
+Tiers accept any model your Codex host can see. If a tool or configuration injects custom models into Codex's model list, put those IDs in `config.user.yaml` and delegate to them. The skill only reads the host's model list and does not depend on any specific injection tool.
+
+One verified path is [cc-switch](https://github.com/farion1231/cc-switch) in aggregation mode. It routes Codex through a local proxy and injects a merged model catalog. Official models keep their normal route, while provider-prefixed IDs reach third-party APIs. Other methods that make models visible to Codex, such as custom `model_providers` entries in `config.toml`, work the same way.
+
+```yaml
+# config.user.yaml — use IDs and efforts from your own host's model list
+models:
+  light:
+    model: ccs-qianwenai/deepseek-v4.1-flash-1214
+    effort: medium
+  standard:
+    model: ccs-qianwenai/qwen4-max
+    effort: high
+```
+
+- Pick `effort` from that model's own supported levels. Custom models often support a different set than official models.
+- If an injected model disappears, for example when the local proxy is off, Codex reports it and asks you to choose, following the usual unavailable-model rules. The skill never edits `config.toml` or switches backends by itself.
+- Keep API keys in the injection tool. The skill config stores only model IDs and efforts.
 
 ## FAQ
 

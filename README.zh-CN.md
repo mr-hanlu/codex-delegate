@@ -1,4 +1,4 @@
-![Codex Delegate — Save your smartest model for the hardest decisions. 由 Codex Astra 协调 Luna 和 Sol。](assets/banner.svg)
+![Codex Delegate — Save your smartest model for the hardest decisions. 由 Codex Astra 协调 Luna、Sol 和自定义模型。](assets/banner.svg)
 
 <p align="center"><strong>让最聪明的模型，做最值得的事。</strong></p>
 
@@ -163,6 +163,27 @@ models:
 模式和两个档位可以分别恢复默认。自定义档位要同时填写 `model` 和 `effort`。共用同一份 Skill 的项目会共享配置。旧版用户可把 `models.user.json` 里的档位移到 YAML 的 `models` 下，也可以请 Codex 帮忙迁移。
 
 </details>
+
+## 自定义模型
+
+档位可以填写 Codex 宿主能看到的任何模型。只要有工具或配置把自定义模型注入 Codex 的模型列表，就能把这些 ID 写进 `config.user.yaml` 用于委派。Skill 只读取宿主的模型列表，不绑定任何具体的注入工具。
+
+一条已验证的路径是 [cc-switch](https://github.com/farion1231/cc-switch) 的聚合模式：它让 Codex 走本地代理并注入合并后的模型目录，官方模型保持原有路由，带供应商前缀的 ID 转发到第三方 API。其他能让 Codex 看到模型的方式同样适用，比如在 `config.toml` 里自定义 `model_providers`。
+
+```yaml
+# config.user.yaml —— ID 和推理强度以你宿主的模型列表为准
+models:
+  light:
+    model: ccs-qianwenai/deepseek-v4.1-flash-1214
+    effort: medium
+  standard:
+    model: ccs-qianwenai/qwen4-max
+    effort: high
+```
+
+- `effort` 须取自该模型自身支持的档位，自定义模型的支持范围常与官方模型不同。
+- 注入的模型消失时（例如本地代理未启动），Codex 会按既有的「模型不可用」规则报告并请你选择。Skill 不会自行修改 `config.toml` 或切换后端。
+- API Key 留在注入工具里，Skill 配置只保存模型 ID 和推理强度。
 
 ## 常见问题
 

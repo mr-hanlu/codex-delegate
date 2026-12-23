@@ -25,6 +25,8 @@ In every mode, keep key decisions and final review local. Delegate independently
 
 For new threads use `light` for routine work and `standard` for deeper reasoning. Each configured tier replaces its entire default entry and requires both `model` and `effort`. For a different one-off model use an explicitly requested supported effort or the host default.
 
+Tiers accept any model ID the host exposes, including custom models injected into the host's model list by external tools, often as `provider/model` IDs. The injection method does not matter. Take `effort` from that model's own supported levels.
+
 Check host capabilities when available. If a model or effort is explicitly unavailable, suggest supported alternatives and let the user choose a one-time change, a saved update or local work. A timeout or rate limit does not imply an obsolete model. Use the actual model label in titles, e.g. `【委派·Luna】核对测试入口` or `[Delegate·Sol] Review changes`. Use the ID for unfamiliar models.
 
 Existing threads keep their model and effort. Only auto-reuse a thread compatible with explicit choices. If a requested thread conflicts with a requested model, clarify which to prioritize.

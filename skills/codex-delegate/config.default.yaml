@@ -18,3 +18,12 @@ models:
   standard:
     model: gpt-6.2-sol
     effort: medium
+  # Any host-visible model ID works, including custom models injected
+  # into Codex by external tools (often provider/model IDs). effort must be
+  # one of that model's own supported levels.
+  # 宿主模型列表中的任何 ID 均可使用，包括外部工具注入 Codex 的自定义模型
+  # （通常形如 provider/model）。effort 须取自该模型自身支持的档位。
+  # Verified example (cc-switch aggregation) / 已验证示例（cc-switch 聚合）:
+  # standard:
+  #   model: ccs-qianwenai/qwen4-max
+  #   effort: high

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
   <title id="title">Codex Delegate — Save your smartest model for the hardest decisions.</title>
-  <desc id="desc">Codex Astra coordinates two independent Codex sessions, Luna and Sol.</desc>
+  <desc id="desc">Codex Astra coordinates independent Codex sessions: Luna, Sol and your custom models.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2=".3">
       <stop stop-color="#090e16"/><stop offset="1" stop-color="#0b1620"/>
@@ -17,6 +17,9 @@
     <linearGradient id="bottom">
       <stop stop-color="#6af4cc"/><stop offset="1" stop-color="#ffcf81"/>
     </linearGradient>
+    <linearGradient id="mid">
+      <stop stop-color="#6af4cc"/><stop offset="1" stop-color="#c9a3ff"/>
+    </linearGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#a2d9e8" opacity=".22"/>
     </pattern>
@@ -24,10 +27,12 @@
     <mask id="right"><rect width="1280" height="420" fill="url(#fade)"/></mask>
     <path id="route1" d="M868 192H924C975 192 946 110 1000 110H1042" pathLength="100"/>
     <path id="route2" d="M868 192H924C975 192 946 310 1000 310H1042" pathLength="100"/>
+    <path id="route3" d="M868 192H924C975 192 946 210 1000 210H1042" pathLength="100"/>
     <style>
       text { font-family: "Helvetica Neue", Arial, sans-serif }
       .pulse { stroke-dasharray: 1 99; stroke-linecap: round; stroke-width: 5; animation: send 3.8s linear infinite }
       .later { animation-delay: -1.8s }
+      .midway { animation-delay: -.9s }
       @keyframes send { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -100 } }
       @media (prefers-reduced-motion: reduce) { .pulse { animation:none } }
     </style>
@@ -49,8 +54,10 @@
   <g fill="none" stroke-width="2">
     <use href="#route1" stroke="url(#top)" opacity=".64"/>
     <use href="#route2" stroke="url(#bottom)" opacity=".64"/>
+    <use href="#route3" stroke="url(#mid)" opacity=".64"/>
     <use href="#route1" stroke="#cbf7ff" class="pulse" stroke-dashoffset="-67"/>
     <use href="#route2" stroke="#fff4cf" class="pulse later" stroke-dashoffset="-45"/>
+    <use href="#route3" stroke="#e9dcff" class="pulse midway" stroke-dashoffset="-24"/>
   </g>
   <g transform="translate(810 192)">
     <g fill="none" stroke="#73f9d1">
@@ -71,6 +78,16 @@
     <path d="M53 23a20 20 0 1 0 13 30A21 21 0 0 1 53 23Z" fill="#afc0ff"/>
     <path d="M59 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#e0e8ff"/>
     <text x="84" y="51" fill="#e4eaff" font-size="27" font-weight="600">Luna</text>
+  </g>
+  <g transform="translate(1042 168)">
+    <rect width="181" height="84" rx="20" fill="#201a33" stroke="#6b5a9e"/>
+    <g transform="translate(46 42)" stroke="#c9b8ff" stroke-width="3" stroke-linecap="round">
+      <path d="M-14-12H14M-14 0H14M-14 12H14" fill="none"/>
+      <circle cx="-4" cy="-12" r="4.5" fill="#201a33"/>
+      <circle cx="7" cy="0" r="4.5" fill="#201a33"/>
+      <circle cx="-7" cy="12" r="4.5" fill="#201a33"/>
+    </g>
+    <text x="84" y="50" fill="#e6dcff" font-size="24" font-weight="600">Custom</text>
   </g>
   <g transform="translate(1042 268)">
     <rect width="181" height="84" rx="20" fill="#25231f" stroke="#766142"/>

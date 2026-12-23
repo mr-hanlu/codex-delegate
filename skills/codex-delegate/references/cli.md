@@ -1,6 +1,6 @@
 # Local CLI
 
-Check [backend eligibility](../SKILL.md#hand-off-the-task) before launching a worker. Run in the authorized project checkout. Prefer the bundled macOS CLI when executable, otherwise resolve `codex` on PATH. Use the same binary and directory for follow-ups. A CLI session may be absent from the desktop sidebar.
+Check [backend eligibility](../SKILL.md#hand-off-the-task) before launching a worker. Run in the authorized project checkout. Prefer the bundled macOS CLI when executable, otherwise resolve `codex` on PATH. Use the same binary and directory for follow-ups. A CLI session may be absent from the desktop sidebar. The CLI reads the same Codex configuration as the desktop host, so custom models injected into the host's model list work with `-m` like any other ID. Never edit that configuration to add or remove models.
 
 Use Bash. Set `model` and `effort` from the [selected tier or explicit request](../SKILL.md#select-a-worker) before running. Leave effort empty when using the host default. Keep `read-only` for inspection. Use `workspace-write` only for authorized project edits. If the host blocks access to Codex state, use its normal approval process. Never disable the sandbox or change backends to evade a denial.
 
