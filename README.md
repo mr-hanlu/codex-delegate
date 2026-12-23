@@ -116,16 +116,7 @@ That request covers this task. You decide whether to involve that chat again on 
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A{"Is delegation worthwhile and allowed in this mode?"} -->|Keep in the main chat| B["Lead model handles the work"]
-    A -->|Delegate| C["A model suited to the task carries it out"]
-    B --> D["Lead model checks the evidence and decides what to accept"]
-    C --> D
-    D -->|More work needed| E["Refine the work locally or follow up in the original thread"]
-    E --> D
-    D -->|Done or blocked| F["Summarize results and open questions"]
-```
+![How Codex Delegate works: the lead model in the main chat plans and reviews, while visible sidebar threads run bounded tasks in parallel and report back with evidence.](assets/how-it-works.svg)
 
 ## Choose worker models
 
