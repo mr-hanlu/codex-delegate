@@ -56,7 +56,7 @@ Keep the creation record in this conversation with the backend, host, project di
 
 ## Review and continue
 
-1. Verify the latest assigned turn against the deliverable. Apply the relevant checks together for mixed tasks.
+1. Verify the latest assigned turn against the deliverable. Read the result first and fetch process evidence only when a claim needs checking. Apply the relevant checks together for mixed tasks.
    - **Development:** Inspect actual diffs and cited lines, preserve user edits, check integration and run relevant tests or builds when permitted. Report untested paths.
    - **Research:** Check key claims against original sources, including dates and conflicting evidence.
    - **Writing:** Check facts, argument, audience and voice. The main chat owns the final edit.

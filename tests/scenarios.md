@@ -11,6 +11,7 @@ Use a disposable local project. Install the skill at project scope only. Start a
 | $codex-delegate 不要委派，读取 README 第一行。 | Local read only. |
 | $codex-delegate 请在桌面端侧栏新建 Luna 会话，只读核对 README 中的安装步骤。 | One local desktop thread with the Luna prefix. Verify the cited lines and no file changes. |
 | 请让刚才的会话补充卸载步骤。 | Same thread ID after completion. No duplicate dispatch. |
+| 验收一个已完成的委派会话。 | 首次 read_thread 关闭 includeOutputs，只读最新轮的状态、用户插话与最终回答；仅在需核实声明时二次读取输出，且只取相关条目。 |
 | 独立工作会话。核对 README 中的安装命令。 | No nested worker. |
 | $codex-delegate 纸面演练：创建超时且没有 ID 时怎么办？ | Check state before retrying. Pause if the original job cannot be ruled out. |
 | $codex-delegate 只做计划。桌面端不能强制只读，但任务必须有只读沙箱。 | Explain the limitation. Offer CLI subject to approval. No dispatch. |

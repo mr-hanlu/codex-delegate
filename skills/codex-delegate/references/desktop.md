@@ -16,7 +16,9 @@ Check the host's current tool schemas and permission requirements. When `create_
 
    > [CODEX-DELEGATE:WORKER] In the project root, use only cat and rg to read package.json and README.md. No edits, network, test runs or further delegation. Report the test commands with file and line references. Stop and report missing files or conflicting instructions.
 
-4. Use `wait_threads` with the original IDs and the returned cursor when available. Read the relevant turn via `read_thread`. A timeout or idle thread alone does not prove success. Check the turn status, user interventions and final answer. Request only the outputs needed for verification.
+4. Use `wait_threads` with the original IDs and the returned cursor when available. A timeout or idle thread alone does not prove success. Read the relevant turn via `read_thread` in two passes:
+   - **Result first.** Read the latest turn with `includeOutputs` set to false. Check the turn status, user interventions and the final answer. Raise `maxOutputCharsPerItem` only when the final answer itself is truncated, or page with the cursors when the turn exceeds the item limit.
+   - **Evidence on demand.** Only when a claim in the answer needs verification, re-read with `includeOutputs` set to true, page to the items backing that claim and raise `maxOutputCharsPerItem` only for that evidence. Accept a well-supported answer without a second read.
 
 ## Continue an existing thread
 
