@@ -6,7 +6,11 @@ usage() {
 }
 # A piped installer must never execute files from the caller's directory.
 download=no
-if [[ -z ${BASH_SOURCE[0]:-} || $# == 0 ]]; then download=yes; fi
+if [[ -z ${BASH_SOURCE[0]:-} ]]; then
+  download=yes
+elif (($# == 0)); then
+  usage
+fi
 action=install
 case "${1:-}" in install|uninstall) action=$1; shift ;; esac
 project=

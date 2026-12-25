@@ -60,6 +60,11 @@ piped install
 grep -q second "$skill/SKILL.md"
 cmp "$agents" "$tmp/original"
 [[ $(cat "$skill/config.user.yaml") == 'mode: manual' ]]
+printf '\000\001Bud1' > "$skill/.DS_Store"
+printf '\000\001Bud1' > "$skill/references/.DS_Store"
+piped install
+grep -q second "$skill/SKILL.md"
+[[ ! -e $skill/.DS_Store && ! -e $skill/references/.DS_Store ]]
 cp "$skill/SKILL.md" "$tmp/saved"
 echo custom >> "$skill/SKILL.md"
 if piped install; then exit 1; fi
@@ -69,8 +74,9 @@ echo custom > "$skill/custom"
 if piped uninstall; then exit 1; fi
 [[ -f $skill/custom ]]
 unlink "$skill/custom"
+printf '\000\001Bud1' > "$skill/.DS_Store"
 piped uninstall
-[[ ! -e $agents && ! -e $skill/SKILL.md && -f $skill/config.user.yaml ]]
+[[ ! -e $agents && ! -e $skill/SKILL.md && ! -e $skill/.DS_Store && -f $skill/config.user.yaml ]]
 piped install --skill-only
 [[ ! -e $agents && -f $skill/config.user.yaml ]]
 piped uninstall

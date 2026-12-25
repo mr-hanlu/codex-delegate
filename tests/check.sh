@@ -13,6 +13,13 @@ skill=.agents/skills/codex-delegate
 agents=$HOME/.codex/AGENTS.md
 printf 'keep' > "$tmp/original"
 printf 'custom' > "$HOME/.codex/config.toml"
+mkdir -p "$tmp/bin"
+printf '#!/usr/bin/env bash\nexit 1\n' > "$tmp/bin/curl"
+chmod +x "$tmp/bin/curl"
+status=0
+PATH="$tmp/bin:$PATH" bash install.sh || status=$?
+[[ $status == 2 && ! -e $HOME/$skill ]]
+cmp "$agents" "$tmp/original"
 bash install.sh install --skill-only
 cmp "$agents" "$tmp/original"
 bash install.sh install

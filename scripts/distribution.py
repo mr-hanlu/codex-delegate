@@ -28,6 +28,8 @@ def inspect(directory):
     for item in directory.rglob("*"):
         if item.is_symlink() or not (item.is_file() or item.is_dir()):
             raise ValueError(f"Unsupported entry left intact: {item}")
+        if item.is_file() and item.name == ".DS_Store":
+            continue
         entries.add(item.relative_to(directory).as_posix())
     if (directory / CONFIG).is_file():
         entries.remove(CONFIG)
