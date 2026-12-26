@@ -80,11 +80,37 @@ piped uninstall
 piped install --skill-only
 [[ ! -e $agents && -f $skill/config.user.yaml ]]
 piped uninstall
+# A missing copy and a preferences-only directory both need guidance cleanup.
+printf 'personal\r\n' > "$agents"
+printf 'personal\r\nnew notes\r\n' > "$tmp/expected"
+for remaining in absent preferences; do
+  piped install
+  mv "$skill" "$tmp/saved-$remaining"
+  if [[ $remaining == preferences ]]; then
+    mkdir "$skill"
+    printf 'mode: manual\n' > "$skill/config.user.yaml"
+  fi
+  printf 'new notes\r\n' >> "$agents"
+  piped uninstall
+  piped uninstall
+  cmp "$agents" "$tmp/expected"
+  if [[ $remaining == preferences ]]; then
+    [[ $(cat "$skill/config.user.yaml") == 'mode: manual' ]]
+  else
+    [[ ! -e $skill ]]
+  fi
+  printf 'personal\r\n' > "$agents"
+done
 project="$tmp/test project"
 mkdir "$project"
 piped install --project "$project" --skill-only
 [[ ! -e $project/AGENTS.md && -f $project/.agents/skills/codex-delegate/SKILL.md ]]
 bash "$root/install.sh" uninstall --download --project "$project"
 [[ ! -e $project/.agents/skills/codex-delegate ]]
+piped install --project "$project"
+mv "$project/.agents/skills/codex-delegate" "$tmp/project-copy"
+piped uninstall --project "$project"
+[[ ! -e $project/AGENTS.md && ! -e $project/.agents/skills/codex-delegate ]]
+[[ $(cat "$skill/config.user.yaml") == 'mode: manual' ]]
 [[ -z $(ls -A "$TMPDIR") ]]
 echo 'Download checks passed.'

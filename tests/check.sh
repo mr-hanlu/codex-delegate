@@ -43,6 +43,17 @@ bash install.sh uninstall
 cmp "$agents" "$tmp/original"
 [[ $(cat "$HOME/.codex/config.toml") == custom ]]
 
+# Removing the link manually must not strand managed global instructions.
+bash install.sh install
+unlink "$HOME/$skill"
+printf 'later notes\n' >> "$agents"
+printf 'keep\nlater notes\n' > "$tmp/expected"
+bash install.sh uninstall
+bash install.sh uninstall
+cmp "$agents" "$tmp/expected"
+[[ ! -L $HOME/$skill && $(cat "$HOME/.codex/config.toml") == custom ]]
+cp "$tmp/original" "$agents"
+
 # Exercise both flag orders, old links and projects without instruction files.
 bash install.sh install --skill-only --project "$project"
 [[ ! -e "$project/AGENTS.md" ]]
@@ -72,7 +83,7 @@ bash install.sh uninstall --project "$project"
   bash install.sh uninstall
   cmp "$custom" "$tmp/expected"
   cp "$tmp/legacy" "$custom"
-  python3 scripts/guidance.py uninstall "$custom"
+  bash install.sh uninstall
   cmp "$custom" "$tmp/expected"
 )
 cmp "$agents" "$tmp/original"
@@ -81,6 +92,7 @@ cmp "$agents" "$tmp/original"
 printf '<!-- codex-delegate:begin existing -->\n' > "$agents"
 cp "$agents" "$tmp/broken"
 if bash install.sh install; then exit 1; fi
+if bash install.sh uninstall; then exit 1; fi
 cmp "$agents" "$tmp/broken"
 [[ ! -L $HOME/$skill ]]
 unlink "$agents"

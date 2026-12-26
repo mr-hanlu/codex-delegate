@@ -18,6 +18,8 @@
 
 这样可以把更多**高阶模型额度**留给关键判断。详细日志和检索记录留在委派会话里，**主对话更聚焦**。互不依赖的工作还可以**并行推进**，减少等待。
 
+> 想把任务交给本机的 [DSH Agent MCP](https://github.com/mr-hanlu/dsh-agent-mcp/blob/main/README.zh-CN.md)？它让 Codex、Claude Code、Cursor 等客户端调用 DSH 里的模型。想在 Codex 自己的会话中完成委派，选 Codex Delegate。**同一个 Agent 只启用其中一个**，避免重复派发。
+
 ## 安装
 
 直接告诉 Codex：

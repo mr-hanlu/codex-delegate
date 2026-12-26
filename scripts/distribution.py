@@ -47,7 +47,10 @@ def main(archive_path, action, dest, agents, guide):
     exists = dest.exists() or dest.is_symlink()
     managed = exists and inspect(dest)
     if not installing and not managed:
-        print("Already absent:", dest)
+        print("Skill already absent:", dest)
+        if guide:
+            print(action, "managed guidance:", agents)
+            guidance.update(agents, False)
         return
 
     print(action, "skill copy:", dest)

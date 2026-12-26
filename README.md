@@ -16,6 +16,8 @@ Suppose your app sometimes disconnects when it returns to the foreground. Astra 
 
 This leaves more of **your strongest model’s quota** for key decisions. Detailed logs and search results stay in worker threads, **keeping the main chat focused**. Independent tasks can also **run in parallel** to reduce waiting.
 
+> Choose Codex Delegate to keep work in Codex sessions. To use models configured in your local DSH from Codex, Claude Code, or Cursor, see [DSH Agent MCP](https://github.com/mr-hanlu/dsh-agent-mcp). **Enable only one of the two per agent** to avoid dispatching a task twice.
+
 ## Install
 
 Ask Codex directly.

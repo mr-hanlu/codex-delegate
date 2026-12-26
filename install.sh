@@ -72,9 +72,6 @@ src=$root/skills/codex-delegate
 owned() { [[ -L $dest && $(readlink "$dest") == "$src" ]]; }
 if [[ -e $dest || -L $dest ]]; then
   owned || { echo "Unrelated skill left intact: $dest" >&2; exit 1; }
-elif [[ $action == uninstall ]]; then
-  echo "Already absent: $dest"
-  exit 0
 fi
 
 echo "$action skill link: $dest"
@@ -95,5 +92,6 @@ else
   if [[ -e $agents || -L $agents ]]; then
     python3 "$root/scripts/guidance.py" uninstall "$agents"
   fi
-  unlink "$dest"
+  # The user may have removed the link before running uninstall.
+  if owned; then unlink "$dest"; fi
 fi
